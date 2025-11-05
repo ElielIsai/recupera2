@@ -41,13 +41,6 @@
           <td>{{ datos.ubicacion }}</td>
           <td>{{ datos.tipo }}</td>
           <td>{{ datos.otros }}</td>
-          <td>
-            {% if datos.get('id') %}
-            <a href="{{ url_for('modificar_dispositivo', id=datos.get('id')) }}" class="secondary outline">
-              Modificar
-            </a>
-            {% endif %}
-          </td>
         </tr>
         {% endfor %}
       </tbody>
@@ -55,8 +48,6 @@
     {% else %}
       <p>No hay dispositivos agregados.</p>
     {% endif %}
-
-    <p><a href="{{ url_for('inicio') }}">Inicio</a></p>
   </main>
 </body>
 </html>

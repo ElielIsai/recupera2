@@ -24,6 +24,8 @@ def agregar_datos(datos):
 def inicio():
     return render_template('index.html')
 
+
+
 @app.route("/agregra_dispositivos", methods=["POST"])
 def agregar_dispositivos():
 
@@ -65,4 +67,36 @@ def agregar_dispositivos():
 @app.route("/ver_dispositivo")
 def ver_dispositivo():
     ver_dis = leer_datos()
-    return render_template("verdispositivos.html", data=ver_dis)
+    return render_template("cambiar.html", data=ver_dis)
+
+    
+@app.route("/modificar/<id>", methods=["PUT"])
+def modificar(id):
+    if not request.is_json:
+        return "se requieren los datos"
+
+    data = request.get_json()
+    ver_dis = leer_datos()
+
+    encontrado = False
+    for dis in ver_dis:
+        if str(dis.get("id")) == str(id):
+            dis.update(
+                {
+                    "nombre": data.get("nombre", dis.get("nombre")),
+                    "descripcion": data.get("descripcion", dis.get("descripcion")),
+                    "ip": data.get("ip", dis.get("ip")),
+                    "mac": data.get("mac", dis.get("mac")),
+                    "ubicacion": data.get("ubicacion", dis.get("ubicacion")),
+                    "tipo": data.get("tipo", dis.get("tipo")),
+                    "otros": data.get("otros", dis.get("otros")),
+                }
+            )
+            encontrado = True
+            guardar_datos(ver_dis)
+            break
+
+    if not encontrado:
+        return "Dispositivo no encontrado"
+
+    return "dispositivo cambiado"

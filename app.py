@@ -66,8 +66,3 @@ def agregar_dispositivos():
 def ver_dispositivo():
     ver_dis = leer_datos()
     return render_template("verdispositivos.html", data=ver_dis)
-
-@app.route('/modificar_dispositivo')
-def modificar_dispositivo():
-    pass
-

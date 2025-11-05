@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+  />
+  <title>ver dispositivos</title>
+</head>
+<body>
+  <header>Examen 2</header>
+
+  <main class="container">
+    <h2>Dispositivos guardados</h2>
+
+    {% if data %}
+    <table role="grid">
+      <thead>
+        <tr>
+          <th>id</th>
+          <th>nombre</th>
+          <th>descripción</th>
+          <th>ip</th>
+          <th>mac</th>
+          <th>ubicación</th>
+          <th>tipo</th>
+          <th>otros</th>
+          <th>acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for datos in data %}
+        <tr>
+          <td>{{ datos.id }}</td>
+          <td>{{ datos.nombre }}</td>
+          <td>{{ datos.descripcion }}</td>
+          <td>{{ datos.ip }}</td>
+          <td>{{ datos.mac }}</td>
+          <td>{{ datos.ubicacion }}</td>
+          <td>{{ datos.tipo }}</td>
+          <td>{{ datos.otros }}</td>
+          <td>
+            {% if datos.get('id') %}
+            <a href="{{ url_for('modificar_dispositivo', id=datos.get('id')) }}" class="secondary outline">
+              Modificar
+            </a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p>No hay dispositivos agregados.</p>
+    {% endif %}
+
+    <p><a href="{{ url_for('inicio') }}">Inicio</a></p>
+  </main>
+
+  <footer>XD</footer>
+</body>
+</html>
